@@ -1,0 +1,65 @@
+<div class="page-header">
+  <h2 class="h3 mb-0">Dashboard</h2>
+  <div class="completion-meter">
+    <span>{{ batchedPercent }}%</span>
+    <small>Batched</small>
+  </div>
+</div>
+
+<div class="metric-grid">
+  <div class="metric-card" *ngFor="let metric of metrics">
+    <span class="metric-label">{{ metric.title }}</span>
+    <strong>{{ metric.value }}</strong>
+  </div>
+</div>
+
+<div class="dashboard-lists">
+  <section class="dashboard-panel">
+    <div class="panel-title">
+      <h5>Pending Spools</h5>
+      <span>{{ pendingSpools.length }}</span>
+    </div>
+    <div class="stack-list">
+      <div class="stack-item" *ngFor="let spool of pendingSpools">
+        <strong>{{ spool.spoolNo }}</strong>
+        <span>{{ spool.iso?.isoNo || 'No ISO' }} · {{ spool.status }}</span>
+      </div>
+      <div *ngIf="pendingSpools.length === 0" class="text-muted py-2">No pending spools.</div>
+    </div>
+  </section>
+
+  <section class="dashboard-panel">
+    <div class="panel-title">
+      <h5>Low Stock</h5>
+      <span>{{ totalMaterialStock }} total</span>
+    </div>
+    <div class="stack-list">
+      <div class="stack-item" *ngFor="let material of lowStockMaterials">
+        <strong>{{ material.code }}</strong>
+        <span>{{ material.description }}</span>
+        <b>{{ material.quantity }}</b>
+      </div>
+      <div *ngIf="lowStockMaterials.length === 0" class="text-muted py-2">No material records.</div>
+    </div>
+  </section>
+
+  <section class="dashboard-panel">
+    <div class="panel-title">
+      <h5>Recent Batches</h5>
+      <span>{{ recentBatches.length }}</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <tbody>
+          <tr *ngFor="let batch of recentBatches">
+            <td class="fw-semibold">{{ batch.batchNo }}</td>
+            <td>{{ batch.createdDate | date:'mediumDate' }}</td>
+          </tr>
+          <tr *ngIf="recentBatches.length === 0">
+            <td colspan="2" class="text-muted py-2">No batches yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

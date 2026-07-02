@@ -1,0 +1,86 @@
+<div class="app-shell">
+  <nav *ngIf="!isLoginPage" class="navbar navbar-light bg-white border-bottom fixed-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" routerLink="/">Fabrication Planning</a>
+      <div class="d-flex align-items-center ms-auto">
+        <div *ngIf="canSearch" class="input-group input-group-sm header-search search-input-group me-3">
+          <input class="form-control" placeholder="Search this page" (input)="onSearch($event)">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+        <button *ngIf="canSearch" class="btn btn-outline-secondary btn-sm mobile-search-btn me-2" (click)="openSearchModal()">
+          <i class="bi bi-search"></i>
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <aside *ngIf="!isLoginPage" class="sidebar bg-white border-end">
+    <ul class="nav nav-pills flex-column gap-2 w-100">
+      <li class="nav-item">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+          <i class="bi bi-speedometer2 me-2"></i><span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/isos" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-file-earmark-text me-2"></i><span>ISOs</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/spools" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-tools me-2"></i><span>Spools</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/materials" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-box me-2"></i><span>Materials</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/batches" routerLinkActive="active" class="nav-link">
+          <i class="bi bi-clipboard-check me-2"></i><span>Batches</span>
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main [class.main-content]="!isLoginPage" [class.app-page-bg]="!isLoginPage">
+    <router-outlet></router-outlet>
+  </main>
+
+  <nav *ngIf="!isLoginPage" class="mobile-tabbar bg-white border-top">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+    </a>
+    <a routerLink="/isos" routerLinkActive="active">
+      <i class="bi bi-file-earmark-text"></i><span>ISOs</span>
+    </a>
+    <a routerLink="/spools" routerLinkActive="active">
+      <i class="bi bi-tools"></i><span>Spools</span>
+    </a>
+    <a routerLink="/materials" routerLinkActive="active">
+      <i class="bi bi-box"></i><span>Materials</span>
+    </a>
+    <a routerLink="/batches" routerLinkActive="active">
+      <i class="bi bi-clipboard-check"></i><span>Batches</span>
+    </a>
+  </nav>
+
+  <div *ngIf="showSearchModal" class="modal-backdrop-custom" (click)="closeSearchModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="modal-card">
+            <form id="search-form" (ngSubmit)="submitSearch($event)">
+              <div class="input-group search-input-group">
+                <input class="form-control" placeholder="Search this page" autofocus (input)="onSearch($event)">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<main class="login-page">
+  <section class="login-panel">
+    <div class="login-copy">
+      <h1>Fabrication Planning</h1>
+    </div>
+
+    <form class="login-card" (ngSubmit)="submit()">
+      <label class="form-label" for="username">Username</label>
+      <input id="username" class="form-control" name="username" [(ngModel)]="username" autocomplete="username">
+
+      <label class="form-label mt-3" for="password">Password</label>
+      <input id="password" class="form-control" type="password" name="password" [(ngModel)]="password" autocomplete="current-password">
+
+      <div *ngIf="error" class="alert alert-danger py-2 mt-3 mb-0">{{ error }}</div>
+
+      <button class="btn btn-primary w-100 mt-4" type="submit">Login</button>
+    </form>
+  </section>
+</main>

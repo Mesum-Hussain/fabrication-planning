@@ -1,0 +1,27 @@
+<div class="page-header">
+  <h2 class="h3 mb-0">ISOs</h2>
+  <button class="btn btn-primary mobile-fab-source" (click)="addIso()">Add ISO</button>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ISO Number</th>
+          <th>Revision</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let iso of filteredIsos" (click)="onRowClick(iso)" class="clickable-row">
+          <td class="fw-semibold">{{ iso.isoNo }}</td>
+          <td>{{ iso.revision }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" [disabled]="!canDeleteIso(iso)" (click)="deleteIso($event, iso)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

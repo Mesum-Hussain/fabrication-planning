@@ -1,0 +1,23 @@
+<div class="page-header">
+  <h2 class="h3 mb-0">Batches</h2>
+  <button class="btn btn-success mobile-fab-source" (click)="generateBatch()">Generate Batch</button>
+</div>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Batch Number</th>
+          <th>Created Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let batch of filteredBatches" (click)="onRowClick(batch)" class="clickable-row">
+          <td class="fw-semibold">{{ batch.batchNo }}</td>
+          <td>{{ batch.createdDate | date:'medium' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
